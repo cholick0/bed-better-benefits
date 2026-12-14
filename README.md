@@ -12,7 +12,7 @@ An entry for the make.fun bounty [The Funniest Excuse You Overslept With](https:
 
 > My bed offered unlimited PTO and no meetings; my alarm offered 6 a.m. I chose the better benefits.
 
-The line is 98 Unicode code points, inside the bounty's 1-120 character gate. The program validates the line against that gate before writing, then reads the file back and refuses to hand in anything that differs.
+The line is 98 Unicode code points, inside the bounty's 1-120 character gate. Before writing, the program validates the line against that gate: code-point count, no leading or trailing whitespace, no tabs or line breaks, and no repeated spaces. It then reads the file back and refuses to hand in anything that differs from the intended line.
 
 ## Run it
 

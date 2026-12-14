@@ -1,6 +1,6 @@
-// The Funniest Excuse You Overslept With
-// A make.fun entry. Node 22, standard library only.
-// Writes exactly one line to /output/entry.txt.
+// The Funniest Excuse You Overslept With — a make.fun entry.
+// Node 22, standard library only, no network.
+// Writes exactly one line to /output/entry.txt (no trailing newline).
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -17,8 +17,10 @@ const codePoints = [...line].length;
 if (codePoints < 1 || codePoints > MAX_CODE_POINTS) {
   throw new Error(`gate: ${codePoints} code points, limit ${MAX_CODE_POINTS}`);
 }
+if (line !== line.trim()) throw new Error('gate: leading or trailing whitespace');
 if (line.trim().length === 0) throw new Error('gate: text is only whitespace');
-if (/[\r\n]/.test(line)) throw new Error('gate: text is not one line');
+if (/[\r\n\t]/.test(line)) throw new Error('gate: text is not one clean line');
+if (/ {2,}/.test(line)) throw new Error('gate: repeated spaces');
 
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(out, { recursive: true });
